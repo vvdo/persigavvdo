@@ -346,6 +346,8 @@ function App() {
     }
   }
 
+  const shouldHideCursor = isRevealing || isGameWon || isGameLost
+
   return (
     <div className="h-screen flex flex-col">
       <Navbar
@@ -362,7 +364,7 @@ function App() {
             currentGuessLetters={currentGuessSlots}
             isRevealing={isRevealing}
             currentRowClassName={currentRowClass}
-            cursorIndex={cursorIndex}
+            cursorIndex={shouldHideCursor ? null : cursorIndex}
             onCellClick={handleCellClick}
           />
         </div>
